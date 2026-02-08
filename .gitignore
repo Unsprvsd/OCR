@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+venv312/
+.env
+
+# OCR specific
+output/
+input/*.jpeg
+input/*.jpg
+input/*.png
+
+# IDEs
+.vscode/
+.idea/
+
+# System
+Thumbs.db
+Desktop.ini
