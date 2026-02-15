@@ -87,7 +87,7 @@ def parse_receipt_text(text_lines):
                 
                 # Filter noise (LLM occasionally includes totals or meta-data as items)
                 upper_name = name.upper()
-                if any(x in upper_name for x in ["TOPLAM", "T. P. LAM", "TOPKDV", "KDV", "MATRAH", "FIS", "SAAT", "FATURA", "TCKN", "ARSIV"]):
+                if any(x in upper_name for x in ["TOPLAM", "T. P. LAM", "TOPKDV", "KDV", "MATRAH", "FIS", "SAAT", "FATURA", "TCKN", "ARSIV", "ALISVERIS POSETI", "POSET"]):
                     continue
 
                 # Filter unit price lines
@@ -211,7 +211,7 @@ def parse_receipt_text(text_lines):
         full_name = clean_text(full_name)
         
         # Add item if valid name and positive price
-        if full_name and not any(x in full_name.upper() for x in ["TOPLAM", "KDV", "TCKN", "ADRESI"]):
+        if full_name and not any(x in full_name.upper() for x in ["TOPLAM", "KDV", "TCKN", "ADRESI", "ALISVERIS POSETI", "POSET"]):
             # Filter out unit price lines (e.g., "0.440 KG x 89.95 TL/KG")
             if "TL/KG" in full_name.upper() or re.search(r"\d+[\.,]\d+\s*[xX]", full_name):
                 i += 1

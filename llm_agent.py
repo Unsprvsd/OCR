@@ -60,8 +60,9 @@ Rules:
 4. Prices often follow the item name or its description. Look for numbers like '*39,58' or '21,95'.
 5. If there are discounts (marked by negative signs '-' like '-48.00' or keywords like 'iNDiRiMLER', 'SECAL'), list them in the 'discounts' array with a negative amount.
 6. 'total_expenditure' must be the final amount paid (labeled as 'TOPLAM').
-7. If a value is missing or unreadable, use null. 
-8. Return ONLY the JSON object. No preamble or explanation.
+7. Do NOT include 'ALISVERIS POSETI' (shopping bag) in the items list.
+8. If a value is missing or unreadable, use null. 
+9. Return ONLY the JSON object. No preamble or explanation.
 """
 
     def process_receipt(self, ocr_text: str) -> dict:

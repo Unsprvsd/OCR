@@ -108,8 +108,9 @@ Rules for Extraction:
    - IGNORE any lines explicitly labeled as "Discount", "Indirim", or "Secal".
 4. TOTAL: Ensure 'total_expenditure' matches the final 'TOPLAM' amount.
 5. DISCOUNTS: DO NOT INCLUDE A "discounts" FIELD.
-6. FORMAT: Output ONLY the JSON. No preamble.
-7. ACCURACY: Focus on what is printed on the same line as the price.
+6. IGNORE: Do NOT include 'ALISVERIS POSETI' or 'POSET' in the items list.
+7. FORMAT: Output ONLY the JSON. No preamble.
+8. ACCURACY: Focus on what is printed on the same line as the price.
 """
         
         payload = {

@@ -21,3 +21,4 @@ Develop a high-performance local OCR system specifically optimized for Turkish r
 - **Turkish OCR Typo Handling**: The parser must account for common OCR misreadings (e.g., "TICAREI" instead of "TICARET").
 - **Encoding**: All inputs/outputs must maintain UTF-8 integrity to avoid charmap errors with Turkish characters.
 - **Source of Truth**: The `parser.py` logic is the primary focus for accuracy, especially the line-merging and discount-subtraction rules.
+- **Noise Filtering**: Automatically exclude meta-items like "ALISVERIS POSETI" (shopping bags) from the items list.

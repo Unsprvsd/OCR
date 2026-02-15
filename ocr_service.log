@@ -177,3 +177,11 @@ C:\Users\YUNUS\Desktop\OCR\venv\Lib\site-packages\torch\utils\data\dataloader.py
 
 2026-02-15 17:29:58,338 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg to error/
 2026-02-15 17:29:58,338 - INFO - Batch processing complete. Shutting down.
+2026-02-15 22:48:09,249 - INFO - OCR Processing Service Started...
+2026-02-15 22:48:09,249 - INFO - Found 1 files to process.
+2026-02-15 22:48:09,252 - INFO - Processing: image.png
+2026-02-15 22:49:01,690 - INFO - Success: image.png -> output\0e01ffc5-4e0f-497a-ad6a-7764ae25d41d.json
+2026-02-15 22:49:01,691 - INFO - Moved image.png to processed/
+2026-02-15 22:49:01,691 - INFO - Batch processing complete. Shutting down.
+2026-02-15 22:49:01,856 - INFO - OCR Processing Service Started...
+2026-02-15 22:49:01,857 - INFO - No files found in the input directory. Shutting down.
