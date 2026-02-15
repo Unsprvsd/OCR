@@ -1,0 +1,54 @@
+{
+    "store_name": "MIGROS",
+    "date": "21/01/2026",
+    "total_expenditure": 397.71,
+    "items": [
+        {
+            "name": "DOMATES SALKIM",
+            "price": 39.58,
+            "weight": 0.44
+        },
+        {
+            "name": "MUZ ITHAL",
+            "price": 43.53
+        },
+        {
+            "name": "ROKA  DEMET",
+            "price": 21.95
+        },
+        {
+            "name": "MIGROS ICME SUTU",
+            "price": 38.75
+        },
+        {
+            "name": "ICIM KEFIR_ORMAN M",
+            "price": 35.0
+        },
+        {
+            "name": "INDOMIE SPECIAL NOODLE",
+            "price": 16.5
+        },
+        {
+            "name": "INDOMIE SPECIAL NOODLE",
+            "price": 16.5
+        },
+        {
+            "name": "FELIX AVANTAJLI_SOM",
+            "price": 117.95
+        },
+        {
+            "name": "MR Oxy YUZEY_TEMIZL",
+            "price": 149.95
+        }
+    ],
+    "discounts": [
+        {
+            "name": "Discount",
+            "amount": 48.0
+        },
+        {
+            "name": "20",
+            "amount": 80.0
+        }
+    ]
+}

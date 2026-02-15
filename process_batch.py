@@ -1,143 +1,136 @@
 import os
-import subprocess
+import time
+import shutil
 import sys
 import json
-import argparse
-from llm_agent import AIAgent
+import logging
+import subprocess
+from datetime import datetime
+from parser import parse_receipt_text
+
+# Setup logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("ocr_service.log", encoding='utf-8'),
+        logging.StreamHandler(sys.stdout)
+    ]
+)
+
+INPUT_DIR = "input"
+OUTPUT_DIR = "output"
+PROCESSED_DIR = "processed"
+ERROR_DIR = "error"
+EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp"}
+
+def ensure_dirs():
+    for d in [INPUT_DIR, OUTPUT_DIR, PROCESSED_DIR, ERROR_DIR]:
+        os.makedirs(d, exist_ok=True)
+
+def get_unique_filename(directory, filename):
+    """Avoids overwriting files in processed/error dirs by appending timestamp."""
+    base, ext = os.path.splitext(filename)
+    counter = 1
+    new_filename = filename
+    while os.path.exists(os.path.join(directory, new_filename)):
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        new_filename = f"{base}_{timestamp}_{counter}{ext}"
+        counter += 1
+    return new_filename
+
+def process_file(filepath):
+    import uuid
+    
+    filename = os.path.basename(filepath)
+    try:
+        logging.info(f"Processing: {filename}")
+        
+        # Explicitly set UTF-8 for subprocess environment
+        env = os.environ.copy()
+        env["PYTHONIOENCODING"] = "utf-8"
+        
+        # Generate unique ID for this processing event
+        proc_id = str(uuid.uuid4())
+        output_txt_path = os.path.join(OUTPUT_DIR, f"{proc_id}.txt")
+        output_json_path = os.path.join(OUTPUT_DIR, f"{proc_id}.json")
+        
+        # 1. Run OCR Agent with specific output path
+        # We need to update ocr_agent.py to accept --output argument (which we did).
+        # We pass the full path to avoid ambiguity.
+        ocr_cmd = [sys.executable, "ocr_agent.py", filepath, "--engine", "ollama_vision", "--output", output_txt_path]
+        
+        ocr_result = subprocess.run(
+            ocr_cmd,
+            capture_output=True,
+            text=True,
+            encoding='utf-8',
+            env=env
+        )
+
+        if ocr_result.returncode != 0:
+            raise Exception(f"OCR Agent Failed (code {ocr_result.returncode}):\nSTDOUT: {ocr_result.stdout}\nSTDERR: {ocr_result.stderr}")
+
+        if not os.path.exists(output_txt_path):
+            raise FileNotFoundError(f"OCR output file not found: {output_txt_path}")
+
+        # 2. Run Parser
+        with open(output_txt_path, 'r', encoding='utf-8') as f:
+            raw_text = f.readlines()
+        
+        parsed_data = parse_receipt_text(raw_text)
+        
+        # Add metadata about original file
+        parsed_data["_source_file"] = filename
+        
+        with open(output_json_path, 'w', encoding='utf-8') as f:
+            json.dump(parsed_data, f, indent=4, ensure_ascii=False)
+            
+        logging.info(f"Success: {filename} -> {output_json_path}")
+        return True
+
+    except Exception as e:
+        logging.error(f"Failed to process {filename}: {str(e)}")
+        return False
+
+def move_file(filepath, dest_dir):
+    filename = os.path.basename(filepath)
+    dest_name = get_unique_filename(dest_dir, filename)
+    dest_path = os.path.join(dest_dir, dest_name)
+    shutil.move(filepath, dest_path)
+    logging.info(f"Moved {filename} to {dest_dir}/")
 
 def main():
-    parser = argparse.ArgumentParser(description="Process receipt images in batch.")
-    parser.add_argument("--use-llm", action="store_true", help="Use AI agent for structured extraction")
-    parser.add_argument("--gpu", action="store_true", help="Use GPU for OCR if available")
-    parser.add_argument("--engine", default="easyocr", choices=["easyocr", "paddleocr", "ollama_vision"], help="OCR engine to use (default: easyocr)")
-    args = parser.parse_args()
+    ensure_dirs()
+    logging.info("OCR Processing Service Started...")
 
-    input_dir = "input"
-    output_dir = "output"
+    # List valid files
+    files = [f for f in os.listdir(INPUT_DIR) if os.path.splitext(f.lower())[1] in EXTENSIONS]
     
-    if not os.path.exists(input_dir):
-        print(f"Error: Input directory '{input_dir}' not found.")
-        sys.exit(1)
-        
-    if not os.path.exists(output_dir):
-        os.makedirs(output_dir)
-        
-    # Supported image extensions
-    valid_extensions = ('.jpg', '.jpeg', '.png')
-    
-    images = [f for f in os.listdir(input_dir) if f.lower().endswith(valid_extensions)]
-    
-    if not images:
-        print(f"No valid images found in '{input_dir}'.")
+    if not files:
+        logging.info("No files found in the input directory. Shutting down.")
         return
-        
-    print(f"Found {len(images)} images to process.")
-    print(f"Using OCR Engine: {args.engine}")
-    
-    # Initialize AI Agent if requested
-    llm_agent = AIAgent() if args.use_llm else None
-    
-    # Detect the best python interpreter to use for OCR
-    # EasyOCR -> Original venv (3.14)
-    # PaddleOCR -> venv312 (3.12)
-    if args.engine == "paddleocr":
-        ocr_python = os.path.join(os.getcwd(), "venv312", "Scripts", "python.exe")
-        if not os.path.exists(ocr_python):
-            print(f"Error: PaddleOCR environment (venv312) not found at {ocr_python}")
-            sys.exit(1)
-    else:
-        venv_python = os.path.join(os.getcwd(), "venv", "Scripts", "python.exe")
-        ocr_python = venv_python if os.path.exists(venv_python) else sys.executable
-    
-    print(f"Using interpreter for OCR: {ocr_python}")
-    
-    # Ensure UTF-8 for output
-    env = os.environ.copy()
-    env["PYTHONIOENCODING"] = "utf-8"
-    
-    for image_name in images:
-        input_path = os.path.join(input_dir, image_name)
-        output_name = os.path.splitext(image_name)[0] + ".txt"
-        output_path = os.path.join(output_dir, output_name)
-        
-        print(f"Processing '{image_name}'...")
-        
-        ocr_args = [ocr_python, "ocr_agent.py", input_path, "--engine", args.engine]
-        if args.gpu:
-            ocr_args.append("--gpu")
 
+    logging.info(f"Found {len(files)} files to process.")
+
+    for filename in files:
+        filepath = os.path.join(INPUT_DIR, filename)
+        
+        # Check if file is ready (not currently being written to)
         try:
-            # Run ocr_agent.py as a subprocess to keep output separate and controlled
-            result = subprocess.run(
-                ocr_args,
-                capture_output=True,
-                text=True,
-                encoding='utf-8',
-                env=env
-            )
-            
-            if result.returncode == 0:
-                # Extract text between markers
-                content = result.stdout
-                if "--- Extracted Text ---" in content and "----------------------" in content:
-                    extracted_text = content.split("--- Extracted Text ---")[1].split("----------------------")[0].strip()
-                else:
-                    extracted_text = content.strip()
-                
-                # Save raw text
-                with open(output_path, "w", encoding="utf-8") as f:
-                    f.write(extracted_text)
-                
-                # Parse to JSON
-                receipt_data = None
-                
-                # Check if engine already provided JSON (Unified Vision-JSON approach)
-                if "__JSON_START__" in extracted_text and "__JSON_END__" in extracted_text:
-                    try:
-                        json_str = extracted_text.split("__JSON_START__")[1].split("__JSON_END__")[0].strip()
-                        receipt_data = json.loads(json_str)
-                        print(f"   [OK] Direct JSON extracted from engine.")
-                    except Exception as je:
-                        print(f"   [ERROR] Failed to parse direct JSON from engine: {je}")
+            with open(filepath, 'rb'): pass
+        except IOError:
+            logging.warning(f"File {filename} is busy or inaccessible. Skipping.")
+            continue
 
-                if receipt_data is None and llm_agent:
-                    print(f"   -> Attempting AI structuring with Ollama...")
-                    try:
-                        receipt_data = llm_agent.process_receipt(extracted_text)
-                        if receipt_data:
-                            print(f"   [OK] AI structuring successful.")
-                        else:
-                            print(f"   [WARN] AI agent returned None. Check Ollama connectivity or logs.")
-                    except Exception as e:
-                        print(f"   [ERROR] AI agent crashed: {e}")
-                
-                # Fallback to manual parser if LLM failed or not used
-                if receipt_data is None:
-                    print(f"   -> Using manual parser (fallback or default)...")
-                    try:
-                        from parser import parse_receipt_text
-                        lines = extracted_text.splitlines()
-                        receipt_data = parse_receipt_text(lines)
-                        if receipt_data:
-                            print(f"   [OK] Manual parsing successful.")
-                    except Exception as pe:
-                        print(f"   [ERROR] Manual parsing failed: {pe}")
-                
-                if receipt_data:
-                    json_output_path = os.path.splitext(output_path)[0] + ".json"
-                    try:
-                        with open(json_output_path, "w", encoding="utf-8") as f:
-                            json.dump(receipt_data, f, indent=4, ensure_ascii=False)
-                        print(f"   [DONE] Saved JSON to {os.path.basename(json_output_path)}")
-                    except Exception as se:
-                        print(f"   [ERROR] Failed to save JSON file: {se}")
-                else:
-                    print(f"   [FAIL] No structured data generated for '{image_name}'.")
-            else:
-                print(f"Error processing '{image_name}' (OCR stage): {result.stderr}")
-                
-        except Exception as e:
-            print(f"Failed to process '{image_name}': {e}")
+        success = process_file(filepath)
+        
+        if success:
+            move_file(filepath, PROCESSED_DIR)
+        else:
+            move_file(filepath, ERROR_DIR)
+            
+    logging.info("Batch processing complete. Shutting down.")
 
 if __name__ == "__main__":
     main()

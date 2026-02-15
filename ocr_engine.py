@@ -93,12 +93,6 @@ Target JSON Structure:
             "price": float
         }
     ],
-    "discounts": [
-        {
-            "name": "string",
-            "amount": float
-        }
-    ],
     "total_expenditure": float
 }
 
@@ -106,12 +100,16 @@ Rules for Extraction:
 1. STORE NAME: Extract the main brand name (e.g., 'MIGROS').
 2. DATE: Format as DD/MM/YYYY.
 3. ITEMS: 
-   - Group the correct item name with its final price. 
-   - Ignore quantity/weight lines (like '0.440KG X 89,95') in the item name; just use the descriptive name (e.g., 'DOMATES SALKIM').
-   - Be very careful to match the price to the correct name.
-4. DISCOUNTS: Capture negative value items (often marked with '-' or 'SECAL') as discounts with a negative float value.
-5. TOTAL: Ensure 'total_expenditure' matches the final 'TOPLAM' amount.
+   - Item names are located to the LEFT of the price on the SAME HORIZONTAL LINE.
+   - Extract the item name EXACTLY as it appears on that visual line.
+   - VERBATIM: Do not change, translate, or replace any words. If it says 'ICIM SUT', extract 'ICIM SUT'. Do not change it to 'MIGROS SUT'.
+   - Do NOT use headers like 'E-ARSIV', 'FATURA', 'TARIH', or 'SAAT' as item names.
+   - IGNORE any item with a negative price (e.g., -10.00).
+   - IGNORE any lines explicitly labeled as "Discount", "Indirim", or "Secal".
+4. TOTAL: Ensure 'total_expenditure' matches the final 'TOPLAM' amount.
+5. DISCOUNTS: DO NOT INCLUDE A "discounts" FIELD.
 6. FORMAT: Output ONLY the JSON. No preamble.
+7. ACCURACY: Focus on what is printed on the same line as the price.
 """
         
         payload = {
@@ -124,12 +122,21 @@ Rules for Extraction:
 
         print(f"Calling Ollama Vision ({self.model}) for direct JSON... this will take ~20 seconds.")
         try:
-            response = requests.post(self.url, json=payload, timeout=120)
+            # Dual-pass: Use EasyOCR for reliable raw text (store detection)
+            # while LLM handles the complex structure.
+            raw_lines = []
+            try:
+                easy_engine = EasyOCREngine()
+                raw_lines = easy_engine.read_text(image_path, gpu=gpu)
+            except Exception as e:
+                print(f"Warning: EasyOCR pass failed (falling back to LLM-only): {e}")
+
+            response = requests.post(self.url, json=payload, timeout=300)
             response.raise_for_status()
             json_response = response.json().get("response", "")
-            # Return it as a list so the calling code identifies it as engine results
-            # But we'll mark it so process_batch knows it is already structured.
-            return ["__JSON_START__", json_response, "__JSON_END__"]
+            
+            # Combine the raw lines and the LLM JSON
+            return raw_lines + ["__JSON_START__", json_response, "__JSON_END__"]
         except Exception as e:
             print(f"Error calling Ollama Vision: {e}")
             raise

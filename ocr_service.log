@@ -1,0 +1,179 @@
+2026-02-15 15:01:03,285 - INFO - OCR File Watcher Service Started...
+2026-02-15 15:01:03,285 - INFO - Watching 'input/' for new images...
+2026-02-15 15:01:03,292 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg
+2026-02-15 15:01:18,855 - INFO - Success: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg -> output\WhatsApp Image 2026-02-05 at 23.03.32 (1).json
+2026-02-15 15:01:18,856 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg to processed/
+2026-02-15 15:07:41,964 - INFO - OCR File Watcher Service Started...
+2026-02-15 15:07:41,964 - INFO - Watching 'input/' for new images...
+2026-02-15 15:10:16,981 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21.jpeg
+2026-02-15 15:10:27,694 - ERROR - Failed to process WhatsApp Image 2026-02-15 at 15.09.21.jpeg: OCR output file not found: output\WhatsApp Image 2026-02-15 at 15.09.21.txt
+2026-02-15 15:10:27,694 - INFO - Moved WhatsApp Image 2026-02-15 at 15.09.21.jpeg to error/
+2026-02-15 15:11:51,713 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21.jpeg
+2026-02-15 15:11:57,092 - INFO - OCR Processing Service Started...
+2026-02-15 15:11:57,092 - INFO - Found 1 files to process.
+2026-02-15 15:11:57,092 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21.jpeg
+2026-02-15 15:12:02,107 - ERROR - Failed to process WhatsApp Image 2026-02-15 at 15.09.21.jpeg: OCR output file not found: output\WhatsApp Image 2026-02-15 at 15.09.21.txt
+2026-02-15 15:12:02,108 - INFO - Moved WhatsApp Image 2026-02-15 at 15.09.21.jpeg to error/
+2026-02-15 15:12:03,765 - ERROR - Failed to process WhatsApp Image 2026-02-15 at 15.09.21.jpeg: OCR Agent Failed: Using CPU. Note: This module is much faster with a GPU.
+[ WARN:0@1.696] global loadsave.cpp:278 cv::findDecoder imread_('input\WhatsApp Image 2026-02-15 at 15.09.21.jpeg'): can't open/read file: check file path/integrity
+
+2026-02-15 15:12:56,635 - INFO - OCR Processing Service Started...
+2026-02-15 15:12:56,635 - INFO - Found 1 files to process.
+2026-02-15 15:12:56,635 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21.jpeg
+2026-02-15 15:13:06,464 - ERROR - Failed to process WhatsApp Image 2026-02-15 at 15.09.21.jpeg: OCR output file not found: output\WhatsApp Image 2026-02-15 at 15.09.21.txt
+2026-02-15 15:13:06,468 - INFO - Moved WhatsApp Image 2026-02-15 at 15.09.21.jpeg to error/
+2026-02-15 15:13:06,468 - INFO - Batch processing complete. Shutting down.
+2026-02-15 15:16:13,539 - INFO - OCR Processing Service Started...
+2026-02-15 15:16:13,539 - INFO - Found 1 files to process.
+2026-02-15 15:16:13,539 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21.jpeg
+2026-02-15 15:16:23,048 - INFO - Success: WhatsApp Image 2026-02-15 at 15.09.21.jpeg -> output\WhatsApp Image 2026-02-15 at 15.09.21.json
+2026-02-15 15:16:23,048 - INFO - Moved WhatsApp Image 2026-02-15 at 15.09.21.jpeg to processed/
+2026-02-15 15:16:23,048 - INFO - Batch processing complete. Shutting down.
+2026-02-15 15:24:14,013 - INFO - OCR Processing Service Started...
+2026-02-15 15:24:14,013 - INFO - Found 1 files to process.
+2026-02-15 15:24:14,021 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg
+2026-02-15 15:24:25,107 - INFO - Success: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg -> output\WhatsApp Image 2026-02-05 at 23.03.32 (1).json
+2026-02-15 15:24:25,107 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg to processed/
+2026-02-15 15:24:25,107 - INFO - Batch processing complete. Shutting down.
+2026-02-15 15:29:51,929 - INFO - OCR Processing Service Started...
+2026-02-15 15:29:51,930 - INFO - Found 1 files to process.
+2026-02-15 15:29:51,937 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg
+2026-02-15 15:30:02,828 - INFO - Success: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg -> output\WhatsApp Image 2026-02-05 at 23.03.32 (1).json
+2026-02-15 15:30:02,829 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg to processed/
+2026-02-15 15:30:02,829 - INFO - Batch processing complete. Shutting down.
+2026-02-15 15:30:56,371 - INFO - OCR Processing Service Started...
+2026-02-15 15:30:56,372 - INFO - Found 1 files to process.
+2026-02-15 15:30:56,378 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg
+2026-02-15 15:31:07,418 - INFO - Success: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg -> output\WhatsApp Image 2026-02-05 at 23.03.32 (1).json
+2026-02-15 15:31:07,418 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg to processed/
+2026-02-15 15:31:07,418 - INFO - Batch processing complete. Shutting down.
+2026-02-15 15:35:57,779 - INFO - OCR Processing Service Started...
+2026-02-15 15:35:57,780 - INFO - Found 7 files to process.
+2026-02-15 15:35:57,780 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg
+2026-02-15 15:37:35,271 - INFO - Success: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg -> output\WhatsApp Image 2026-02-05 at 23.03.32 (1).json
+2026-02-15 15:37:35,272 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg to processed/
+2026-02-15 15:37:35,273 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_152425_1.jpeg
+2026-02-15 15:39:17,143 - INFO - Success: WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_152425_1.jpeg -> output\WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_152425_1.json
+2026-02-15 15:39:17,144 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_152425_1.jpeg to processed/
+2026-02-15 15:39:17,144 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_153002_1.jpeg
+2026-02-15 15:40:43,605 - INFO - Success: WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_153002_1.jpeg -> output\WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_153002_1.json
+2026-02-15 15:40:43,607 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_153002_1.jpeg to processed/
+2026-02-15 15:40:43,607 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_153107_1.jpeg
+2026-02-15 15:42:19,789 - INFO - Success: WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_153107_1.jpeg -> output\WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_153107_1.json
+2026-02-15 15:42:19,790 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_153107_1.jpeg to processed/
+2026-02-15 15:42:19,790 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21.jpeg
+2026-02-15 15:43:07,324 - INFO - Success: WhatsApp Image 2026-02-15 at 15.09.21.jpeg -> output\WhatsApp Image 2026-02-15 at 15.09.21.json
+2026-02-15 15:43:07,326 - INFO - Moved WhatsApp Image 2026-02-15 at 15.09.21.jpeg to processed/
+2026-02-15 15:43:07,326 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21_20260215_151202_1.jpeg
+2026-02-15 15:43:46,128 - INFO - Success: WhatsApp Image 2026-02-15 at 15.09.21_20260215_151202_1.jpeg -> output\WhatsApp Image 2026-02-15 at 15.09.21_20260215_151202_1.json
+2026-02-15 15:43:46,129 - INFO - Moved WhatsApp Image 2026-02-15 at 15.09.21_20260215_151202_1.jpeg to processed/
+2026-02-15 15:43:46,129 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21_20260215_151306_1.jpeg
+2026-02-15 15:45:48,523 - ERROR - Failed to process WhatsApp Image 2026-02-15 at 15.09.21_20260215_151306_1.jpeg: OCR Agent Failed: 
+2026-02-15 15:45:48,524 - INFO - Moved WhatsApp Image 2026-02-15 at 15.09.21_20260215_151306_1.jpeg to error/
+2026-02-15 15:45:48,524 - INFO - Batch processing complete. Shutting down.
+2026-02-15 15:55:24,028 - INFO - OCR Processing Service Started...
+2026-02-15 15:55:24,028 - INFO - No files found in the input directory. Shutting down.
+2026-02-15 15:55:35,425 - INFO - OCR Processing Service Started...
+2026-02-15 15:55:35,425 - INFO - Found 7 files to process.
+2026-02-15 15:55:35,426 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg
+2026-02-15 15:56:51,187 - INFO - Success: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg -> output\d7ea998c-0c86-4b87-8ca3-a9ba7cb6c9e1.json
+2026-02-15 15:56:51,188 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg to processed/
+2026-02-15 15:56:51,189 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_152425_1.jpeg
+2026-02-15 15:58:10,685 - INFO - OCR Processing Service Started...
+2026-02-15 15:58:10,686 - INFO - Found 3 files to process.
+2026-02-15 15:58:10,690 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg
+2026-02-15 15:58:53,687 - ERROR - Failed to process WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_152425_1.jpeg: OCR Agent Failed: 
+2026-02-15 15:58:53,689 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_152425_1.jpeg to error/
+2026-02-15 15:58:53,690 - WARNING - File WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_153002_1.jpeg is busy or inaccessible. Skipping.
+2026-02-15 15:58:53,690 - WARNING - File WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_153107_1.jpeg is busy or inaccessible. Skipping.
+2026-02-15 15:58:53,690 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21.jpeg
+2026-02-15 16:00:13,225 - ERROR - Failed to process WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg: OCR Agent Failed: 
+2026-02-15 16:00:13,226 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg to error/
+2026-02-15 16:00:13,227 - WARNING - File WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_152425_1.jpeg is busy or inaccessible. Skipping.
+2026-02-15 16:00:13,227 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21.jpeg
+2026-02-15 16:00:56,364 - ERROR - Failed to process WhatsApp Image 2026-02-15 at 15.09.21.jpeg: OCR Agent Failed: 
+2026-02-15 16:00:56,366 - INFO - Moved WhatsApp Image 2026-02-15 at 15.09.21.jpeg to error/
+2026-02-15 16:00:56,366 - WARNING - File WhatsApp Image 2026-02-15 at 15.09.21_20260215_151202_1.jpeg is busy or inaccessible. Skipping.
+2026-02-15 16:00:56,366 - WARNING - File WhatsApp Image 2026-02-15 at 15.09.21_20260215_151306_1.jpeg is busy or inaccessible. Skipping.
+2026-02-15 16:00:56,366 - INFO - Batch processing complete. Shutting down.
+2026-02-15 16:01:34,482 - INFO - Success: WhatsApp Image 2026-02-15 at 15.09.21.jpeg -> output\c04af1c0-ab8f-49ec-9633-9d3b9605b925.json
+2026-02-15 16:09:30,068 - INFO - OCR Processing Service Started...
+2026-02-15 16:09:30,068 - INFO - Found 1 files to process.
+2026-02-15 16:09:30,069 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg
+2026-02-15 16:10:47,027 - INFO - Success: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg -> output\3e44bc7a-f386-4e62-8708-488bba2b7549.json
+2026-02-15 16:10:47,028 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg to processed/
+2026-02-15 16:10:47,028 - INFO - Batch processing complete. Shutting down.
+2026-02-15 16:11:31,645 - INFO - OCR Processing Service Started...
+2026-02-15 16:11:31,645 - INFO - No files found in the input directory. Shutting down.
+2026-02-15 16:17:05,468 - INFO - OCR Processing Service Started...
+2026-02-15 16:17:05,468 - INFO - Found 3 files to process.
+2026-02-15 16:17:05,470 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg
+2026-02-15 16:18:53,869 - INFO - Success: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg -> output\52a9ffe0-5579-4914-aa2c-c31efe3bb431.json
+2026-02-15 16:18:53,870 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg to processed/
+2026-02-15 16:18:53,871 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_152425_1.jpeg
+2026-02-15 16:20:56,767 - ERROR - Failed to process WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_152425_1.jpeg: OCR Agent Failed: 
+2026-02-15 16:20:56,769 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_152425_1.jpeg to error/
+2026-02-15 16:20:56,769 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21.jpeg
+2026-02-15 16:21:46,062 - INFO - Success: WhatsApp Image 2026-02-15 at 15.09.21.jpeg -> output\959a0c06-0494-4668-82b1-f5a0ec2360a9.json
+2026-02-15 16:21:46,063 - INFO - Moved WhatsApp Image 2026-02-15 at 15.09.21.jpeg to processed/
+2026-02-15 16:21:46,063 - INFO - Batch processing complete. Shutting down.
+2026-02-15 16:39:22,535 - INFO - OCR Processing Service Started...
+2026-02-15 16:39:22,536 - INFO - Found 3 files to process.
+2026-02-15 16:39:22,539 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg
+2026-02-15 16:41:05,618 - INFO - Success: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg -> output\9807d0a7-b528-4d30-af87-cb221fd43761.json
+2026-02-15 16:41:05,623 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg to processed/
+2026-02-15 16:41:05,624 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_152425_1.jpeg
+2026-02-15 16:43:02,247 - INFO - Success: WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_152425_1.jpeg -> output\ee83087c-dd8b-49b5-8198-daa6aa92d5cc.json
+2026-02-15 16:43:02,253 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1)_20260215_152425_1.jpeg to processed/
+2026-02-15 16:43:02,254 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21.jpeg
+2026-02-15 16:43:35,352 - INFO - Success: WhatsApp Image 2026-02-15 at 15.09.21.jpeg -> output\e2e84eb5-fca8-4615-8a10-01e8e919e1fc.json
+2026-02-15 16:43:35,354 - INFO - Moved WhatsApp Image 2026-02-15 at 15.09.21.jpeg to processed/
+2026-02-15 16:43:35,355 - INFO - Batch processing complete. Shutting down.
+2026-02-15 16:46:31,124 - INFO - OCR Processing Service Started...
+2026-02-15 16:46:31,124 - INFO - Found 1 files to process.
+2026-02-15 16:46:31,127 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21.jpeg
+2026-02-15 16:47:01,603 - INFO - Success: WhatsApp Image 2026-02-15 at 15.09.21.jpeg -> output\fb65abd3-3657-4571-99d6-a471563fc1ec.json
+2026-02-15 16:47:01,604 - INFO - Moved WhatsApp Image 2026-02-15 at 15.09.21.jpeg to processed/
+2026-02-15 16:47:01,604 - INFO - Batch processing complete. Shutting down.
+2026-02-15 16:54:17,834 - INFO - OCR Processing Service Started...
+2026-02-15 16:54:17,834 - INFO - Found 1 files to process.
+2026-02-15 16:54:17,836 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21.jpeg
+2026-02-15 16:55:16,829 - INFO - Success: WhatsApp Image 2026-02-15 at 15.09.21.jpeg -> output\d09bce35-9092-4c59-a12f-2802fe857171.json
+2026-02-15 16:55:16,830 - INFO - Moved WhatsApp Image 2026-02-15 at 15.09.21.jpeg to processed/
+2026-02-15 16:55:16,830 - INFO - Batch processing complete. Shutting down.
+2026-02-15 17:05:39,991 - INFO - OCR Processing Service Started...
+2026-02-15 17:05:39,992 - INFO - Found 1 files to process.
+2026-02-15 17:05:39,993 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21.jpeg
+2026-02-15 17:06:50,532 - INFO - Success: WhatsApp Image 2026-02-15 at 15.09.21.jpeg -> output\b7ae0f23-393f-42da-bcf4-dd011170c4ef.json
+2026-02-15 17:06:50,533 - INFO - Moved WhatsApp Image 2026-02-15 at 15.09.21.jpeg to processed/
+2026-02-15 17:06:50,533 - INFO - Batch processing complete. Shutting down.
+2026-02-15 17:14:21,346 - INFO - OCR Processing Service Started...
+2026-02-15 17:14:21,346 - INFO - Found 1 files to process.
+2026-02-15 17:14:21,347 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21.jpeg
+2026-02-15 17:16:35,952 - ERROR - Failed to process WhatsApp Image 2026-02-15 at 15.09.21.jpeg: OCR Agent Failed: Using CPU. Note: This module is much faster with a GPU.
+C:\Users\YUNUS\Desktop\OCR\venv\Lib\site-packages\torch\utils\data\dataloader.py:775: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+
+2026-02-15 17:16:35,958 - INFO - Moved WhatsApp Image 2026-02-15 at 15.09.21.jpeg to error/
+2026-02-15 17:16:35,959 - INFO - Batch processing complete. Shutting down.
+2026-02-15 17:20:18,008 - INFO - OCR Processing Service Started...
+2026-02-15 17:20:18,008 - INFO - Found 2 files to process.
+2026-02-15 17:20:18,010 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg
+2026-02-15 17:22:34,911 - ERROR - Failed to process WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg: OCR Agent Failed: Using CPU. Note: This module is much faster with a GPU.
+C:\Users\YUNUS\Desktop\OCR\venv\Lib\site-packages\torch\utils\data\dataloader.py:775: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+
+2026-02-15 17:22:34,912 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg to error/
+2026-02-15 17:22:34,913 - INFO - Processing: WhatsApp Image 2026-02-15 at 15.09.21.jpeg
+2026-02-15 17:23:47,179 - INFO - Success: WhatsApp Image 2026-02-15 at 15.09.21.jpeg -> output\dc769a79-3057-47cd-a51c-83f7591c4053.json
+2026-02-15 17:23:47,180 - INFO - Moved WhatsApp Image 2026-02-15 at 15.09.21.jpeg to processed/
+2026-02-15 17:23:47,181 - INFO - Batch processing complete. Shutting down.
+2026-02-15 17:27:44,666 - INFO - OCR Processing Service Started...
+2026-02-15 17:27:44,667 - INFO - Found 1 files to process.
+2026-02-15 17:27:44,668 - INFO - Processing: WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg
+2026-02-15 17:29:58,337 - ERROR - Failed to process WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg: OCR Agent Failed: Using CPU. Note: This module is much faster with a GPU.
+C:\Users\YUNUS\Desktop\OCR\venv\Lib\site-packages\torch\utils\data\dataloader.py:775: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+
+2026-02-15 17:29:58,338 - INFO - Moved WhatsApp Image 2026-02-05 at 23.03.32 (1).jpeg to error/
+2026-02-15 17:29:58,338 - INFO - Batch processing complete. Shutting down.
