@@ -2,21 +2,44 @@
 __pycache__/
 *.py[cod]
 *$py.class
-.venv/
-venv/
-venv312/
-.env
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 
-# OCR specific
+# Logs
+*.log
+
+# Database
+financial_data.db
+
+# Credentials
+credentials.json
+
+# OCR Data
+processed/
+error/
+input/
 output/
-input/*.jpeg
-input/*.jpg
-input/*.png
+!input/.gitkeep
+!output/.gitkeep
+!processed/.gitkeep
+!error/.gitkeep
 
 # IDEs
 .vscode/
 .idea/
-
-# System
-Thumbs.db
-Desktop.ini

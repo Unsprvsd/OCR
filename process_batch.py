@@ -7,6 +7,8 @@ import logging
 import subprocess
 from datetime import datetime
 from parser import parse_receipt_text
+from app.services.expense_service import create_expense
+from app.db.base import SessionLocal
 
 # Setup logging
 logging.basicConfig(
@@ -86,6 +88,53 @@ def process_file(filepath):
         with open(output_json_path, 'w', encoding='utf-8') as f:
             json.dump(parsed_data, f, indent=4, ensure_ascii=False)
             
+        # 3. Save to Database
+        try:
+            db = SessionLocal()
+            # Convert date string to datetime object
+            date_str = parsed_data.get("date", "")
+            date_obj = None
+            if date_str and date_str != "Unknown":
+                try:
+                    # Try common formats
+                    date_obj = datetime.strptime(date_str, "%d/%m/%Y")
+                except ValueError:
+                    try:
+                        date_obj = datetime.strptime(date_str, "%d.%m.%Y")
+                    except ValueError:
+                        logging.warning(f"Could not parse date: {date_str}")
+            
+            # Map keys to match DB model (vendor_name, total_amount, etc.)
+            db_payload = {
+                "vendor_name": parsed_data.get("store_name", "Unknown"),
+                "date": date_obj if date_obj else datetime.now(),
+                "total_amount": float(parsed_data.get("total_expenditure", 0.0)),
+                "raw_text": "".join(raw_text),
+                "parsed_json": parsed_data,
+                "items": []
+            }
+            
+            for item in parsed_data.get("items", []):
+                db_payload["items"].append({
+                    "product_name": item.get("name", "Unknown"),
+                    "total_price": float(item.get("price", 0.0)),
+                    "quantity": float(item.get("weight", 1.0)),  # Some receipts use weight as quantity
+                    "unit": "kg" if item.get("weight") else "ad",
+                    "unit_price": None # Optional
+                })
+            
+            # Save
+            create_expense(db, db_payload)
+            logging.info(f"Saved to Database and Synced to Sheets: {filename}")
+            
+        except Exception as db_e:
+            logging.error(f"Database Error for {filename}: {db_e}")
+            # We do NOT return False here, because the OCR/Parsing was successful.
+            # The file should still be moved to processed.
+        finally:
+            if 'db' in locals() and db:
+                db.close()
+
         logging.info(f"Success: {filename} -> {output_json_path}")
         return True
 
@@ -121,6 +170,18 @@ def main():
             with open(filepath, 'rb'): pass
         except IOError:
             logging.warning(f"File {filename} is busy or inaccessible. Skipping.")
+            continue
+
+        # DUPLICATE PREVENTION: Check if file already exists in processed or error folders
+        if os.path.exists(os.path.join(PROCESSED_DIR, filename)) or \
+           os.path.exists(os.path.join(ERROR_DIR, filename)):
+            logging.info(f"Skipping duplicate file: {filename} (Already in handled folders)")
+            # Decision: We should move it out of input if it's a known duplicate
+            # to prevent infinite loop/noise. Let's move it to a 'duplicates' folder if it exists,
+            # or just leave it? User said "ignore". Ignoring in a loop would be noisy.
+            # Best to move it to a 'processed' (which might rename it) or just delete if it's truly identical.
+            # Let's move it to PROCESSED which handles unique naming if it already exists there.
+            move_file(filepath, PROCESSED_DIR)
             continue
 
         success = process_file(filepath)

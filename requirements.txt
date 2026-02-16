@@ -1,6 +1,5 @@
-# Minimal Requirements for Ollama-based OCR
-# Note: Requires external Ollama installation (https://ollama.com/)
-# Models needed: ollama pull llama3.2-vision, ollama pull llama3.1
-
 requests==2.32.5
 pillow==12.1.0
+gspread
+oauth2client
+sqlalchemy
